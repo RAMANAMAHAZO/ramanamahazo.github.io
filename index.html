@@ -1,61 +1,756 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mon premier site HTML</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tahiry Herimalala — Portfolio Développeur, Électronique & Back-Office</title>
   <style>
-    body {
-      font-family: Arial, sans-serif;
-      max-width: 720px;
-      margin: 60px auto;
-      padding: 0 20px;
-      line-height: 1.6;
-      color: #222;
-      background-color: #fafafa;
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-hover: #273549;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --primary: #38bdf8;
+      --accent: #34d399;
+      --border: #334155;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
     }
+
+    body.light {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-hover: #f1f5f9;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #0284c7;
+      --accent: #059669;
+      --border: #e2e8f0;
+      --shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Navigation */
     header {
-      border-bottom: 2px solid #e0e0e0;
-      padding-bottom: 16px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(12px);
+      background: rgba(15, 23, 42, 0.85);
+      border-bottom: 1px solid var(--border);
+    }
+
+    body.light header {
+      background: rgba(248, 250, 252, 0.88);
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 68px;
+      gap: 16px;
+    }
+
+    .logo {
+      font-weight: 800;
+      font-size: 1.15rem;
+      white-space: nowrap;
+    }
+
+    .logo span {
+      color: var(--primary);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-size: 0.92rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    .theme-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      white-space: nowrap;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 75px 0 55px;
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--primary);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .hero-title-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .avatar-mini {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--primary);
+      background: var(--surface);
+      flex-shrink: 0;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.85rem, 3.8vw, 2.85rem);
+      line-height: 1.15;
+    }
+
+    .hero h1 span {
+      color: var(--primary);
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.02rem;
       margin-bottom: 24px;
     }
-    .carte {
-      background: #ffffff;
-      border: 1px solid #e5e5e5;
-      border-radius: 8px;
-      padding: 20px;
+
+    .cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
     }
-    button {
-      margin-top: 12px;
-      padding: 10px 16px;
-      border: none;
-      border-radius: 6px;
-      background-color: #1f6feb;
-      color: #ffffff;
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 20px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.93rem;
       cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.15s ease;
     }
-    button:hover {
-      background-color: #1558c0;
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #0f172a;
+    }
+
+    body.light .btn-primary {
+      color: #ffffff;
+    }
+
+    .btn-outline {
+      background: var(--surface);
+      border-color: var(--border);
+      color: var(--text);
+    }
+
+    .hero-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .code-line {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 7px;
+      word-break: break-word;
+    }
+
+    .code-line strong {
+      color: var(--primary);
+    }
+
+    .code-line em {
+      color: var(--accent);
+      font-style: normal;
+    }
+
+    /* Sections */
+    section {
+      padding: 55px 0;
+    }
+
+    .section-title {
+      font-size: 1.7rem;
+      margin-bottom: 8px;
+    }
+
+    .section-sub {
+      color: var(--muted);
+      margin-bottom: 28px;
+    }
+
+    /* Parcours & Formation */
+    .timeline-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 20px;
+    }
+
+    .timeline-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .timeline-tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 8px;
+    }
+
+    .timeline-card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 6px;
+    }
+
+    .timeline-meta {
+      font-size: 0.88rem;
+      color: var(--primary);
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+
+    .timeline-card p {
+      color: var(--muted);
+      font-size: 0.93rem;
+    }
+
+    /* Technologies & Compétences */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 22px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+    }
+
+    .card h3 {
+      font-size: 1.12rem;
+      margin-bottom: 10px;
+      color: var(--primary);
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.93rem;
+      margin-bottom: 14px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tags span {
+      font-size: 0.82rem;
+      padding: 5px 10px;
+      border-radius: 8px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .bullet-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      color: var(--muted);
+      font-size: 0.93rem;
+    }
+
+    .bullet-list li::before {
+      content: "• ";
+      color: var(--accent);
+      font-weight: bold;
+    }
+
+    /* Filtres & Projets */
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .filter-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 7px 15px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.88rem;
+    }
+
+    .filter-btn.active {
+      background: var(--primary);
+      color: #0f172a;
+      border-color: var(--primary);
+      font-weight: 600;
+    }
+
+    body.light .filter-btn.active {
+      color: #ffffff;
+    }
+
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .project-tag {
+      font-size: 0.78rem;
+      color: var(--primary);
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .project-card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 8px;
+    }
+
+    .project-card p {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-bottom: 14px;
+    }
+
+    /* Contact */
+    .contact-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px;
+      max-width: 680px;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+      color: var(--muted);
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    #formStatus {
+      margin-top: 12px;
+      font-size: 0.92rem;
+      color: var(--accent);
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 26px 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 820px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding-top: 45px;
+      }
+      .nav-links a {
+        display: none;
+      }
     }
   </style>
 </head>
 <body>
   <header>
-    <h1>Bonjour tout le monde</h1>
-    <p>juste test d'hebergement d'un site web à l'aide de github de Tahiry Herimalala</p>
+    <div class="container nav">
+      <a href="#" class="logo">Tahiry<span>.dev</span></a>
+      <nav class="nav-links">
+        <a href="#parcours">Parcours</a>
+        <a href="#technologies">Technologies</a>
+        <a href="#competences">Compétences</a>
+        <a href="#projets">Projets</a>
+        <a href="#contact">Contact</a>
+        <button class="theme-btn" id="themeToggle" type="button">Mode Clair</button>
+      </nav>
+    </div>
   </header>
 
-  <main class="carte">
-    <h2>À propos</h2>
-    <p>karakory antsika jiaby e, ataovy tsara ny  aiii</p>
-    <button type="button" onclick="direBonjour()">Cliquer ici</button>
-    <p id="message"></p>
+  <main class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <div>
+        <span class="badge">Développement • Électronique • Back-Office Ventes</span>
+        <div class="hero-title-row">
+          <img
+            src="photo.jpg"
+            alt="Photo de profil de Tahiry Herimalala"
+            class="avatar-mini"
+            onerror="this.style.display='none';"
+          />
+          <h1>Bonjour, je suis <span>Tahiry Herimalala</span></h1>
+        </div>
+        <p>
+          Profil polyvalent alliant <strong>développement logiciel/web</strong>, <strong>électronique</strong> et
+          <strong>gestion back-office en tant qu'administrateur de vente</strong>.
+          [À compléter : ajoutez ici une phrase résumant votre objectif professionnel actuel.]
+        </p>
+        <div class="cta-group">
+          <a href="#parcours" class="btn btn-primary">Mon parcours</a>
+          <a href="#competences" class="btn btn-outline">Mes compétences</a>
+          <a href="#contact" class="btn btn-outline">Me contacter</a>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <div class="code-line">// Synthèse du profil</div>
+        <div class="code-line"><strong>const</strong> profil = {</div>
+        <div class="code-line">&nbsp;&nbsp;nom: <em>"Tahiry Herimalala"</em>,</div>
+        <div class="code-line">&nbsp;&nbsp;ecole: <em>"[À compléter : École]"</em>,</div>
+        <div class="code-line">&nbsp;&nbsp;universite: <em>"[À compléter : Université]"</em>,</div>
+        <div class="code-line">&nbsp;&nbsp;domaines: [<em>"Dev"</em>, <em>"Électronique"</em>, <em>"Admin Vente"</em>]</div>
+        <div class="code-line">};</div>
+      </div>
+    </section>
+
+    <!-- École, Université & Parcours Dev -->
+    <section id="parcours">
+      <h2 class="section-title">Formation & Parcours dans le Développement</h2>
+      <p class="section-sub">Mon cursus scolaire, universitaire et mon évolution dans le monde du développement.</p>
+
+      <div class="timeline-grid">
+        <article class="timeline-card">
+          <span class="timeline-tag">École</span>
+          <h3>[À compléter : Nom de votre école]</h3>
+          <div class="timeline-meta">[À compléter : Années / Diplôme ou série]</div>
+          <p>
+            [À compléter : Résumez ce que vous y avez appris, vos bases scientifiques, techniques ou vos premiers projets.]
+          </p>
+        </article>
+
+        <article class="timeline-card">
+          <span class="timeline-tag">Université</span>
+          <h3>[À compléter : Nom de votre université]</h3>
+          <div class="timeline-meta">[À compléter : Années / Filière ou niveau d'études]</div>
+          <p>
+            [À compléter : Précisez votre spécialité, vos matières principales, mémoires ou travaux pratiques.]
+          </p>
+        </article>
+
+        <article class="timeline-card">
+          <span class="timeline-tag">Parcours Développeur</span>
+          <h3>Évolution dans le monde du Dev</h3>
+          <div class="timeline-meta">[À compléter : Débuts → Aujourd'hui]</div>
+          <p>
+            [À compléter : Racontez comment vous avez commencé le développement, les langages/frameworks pratiqués (ex. HTML/CSS, JavaScript, Laravel, etc.) et les projets réalisés.]
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Technologies Informatiques & Électroniques -->
+    <section id="technologies">
+      <h2 class="section-title">Technologies Informatiques & Électroniques</h2>
+      <p class="section-sub">Les outils, langages et matériels que j'utilise au quotidien.</p>
+
+      <div class="grid-2">
+        <article class="card">
+          <h3>Technologies Informatiques</h3>
+          <p>[À compléter : Ajoutez une courte phrase sur votre stack informatique.]</p>
+          <div class="tags">
+            <span>HTML5 & CSS3</span>
+            <span>JavaScript</span>
+            <span>PHP / Laravel</span>
+            <span>Chart.js</span>
+            <span>SQL / Bases de données</span>
+            <span>Git & GitHub</span>
+            <span>[À compléter : Autre outil/langage]</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <h3>Technologies en Électronique</h3>
+          <p>[À compléter : Ajoutez une courte phrase sur votre pratique de l'électronique.]</p>
+          <div class="tags">
+            <span>Microcontrôleurs (Arduino / ESP32)</span>
+            <span>Capteurs & Actionneurs</span>
+            <span>Circuits & Schémas électroniques</span>
+            <span>Mesure & Diagnostic (Multimètre / Oscilloscope)</span>
+            <span>Soudure & Prototypage</span>
+            <span>[À compléter : Autre technologie électronique]</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Compétences (Tech + Back-Office Administrateur de Vente) -->
+    <section id="competences">
+      <h2 class="section-title">Compétences</h2>
+      <p class="section-sub">Une double casquette technique (informatique & électronique) et opérationnelle (back-office commercial).</p>
+
+      <div class="grid-3">
+        <article class="card">
+          <h3>Développement & Informatique</h3>
+          <ul class="bullet-list">
+            <li>Création d'interfaces web responsives et dynamiques</li>
+            <li>Développement d'applications et logique métier</li>
+            <li>Visualisation de données et tableaux de bord</li>
+            <li>[À compléter : Autre compétence informatique]</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <h3>Électronique & Systèmes</h3>
+          <ul class="bullet-list">
+            <li>Montage, test et dépannage de circuits électroniques</li>
+            <li>Interfaces capteurs / systèmes embarqués</li>
+            <li>Lecture de schémas et documentation technique</li>
+            <li>[À compléter : Autre compétence électronique]</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <h3>Back-Office • Administrateur de Vente</h3>
+          <ul class="bullet-list">
+            <li>Traitement et suivi des devis, commandes et facturations</li>
+            <li>Gestion des dossiers clients et coordination avec les équipes commerciales</li>
+            <li>Suivi des stocks, livraisons et tableaux de bord de ventes</li>
+            <li>Rigueur administrative, reporting et respect des délais</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- Projets -->
+    <section id="projets">
+      <h2 class="section-title">Projets & Expériences</h2>
+      <p class="section-sub">Cliquez sur un filtre pour explorer mes différents domaines.</p>
+
+      <div class="filters">
+        <button class="filter-btn active" data-filter="all" type="button">Tous</button>
+        <button class="filter-btn" data-filter="dev" type="button">Développement</button>
+        <button class="filter-btn" data-filter="electronique" type="button">Électronique</button>
+        <button class="filter-btn" data-filter="backoffice" type="button">Back-Office Vente</button>
+      </div>
+
+      <div class="grid-3" id="projectsGrid">
+        <article class="project-card" data-category="dev">
+          <div>
+            <div class="project-tag">Développement</div>
+            <h3>[À compléter : Projet Web / Logiciel]</h3>
+            <p>[À compléter : Décrivez un projet développé en HTML/CSS/JS, Laravel ou autre technologie.]</p>
+          </div>
+          <div class="tags">
+            <span>HTML/CSS</span><span>JavaScript</span><span>Laravel</span>
+          </div>
+        </article>
+
+        <article class="project-card" data-category="electronique">
+          <div>
+            <div class="project-tag">Électronique</div>
+            <h3>[À compléter : Projet Électronique]</h3>
+            <p>[À compléter : Décrivez un montage, prototype ou système électronique réalisé.]</p>
+          </div>
+          <div class="tags">
+            <span>Électronique</span><span>Capteurs</span><span>Prototypage</span>
+          </div>
+        </article>
+
+        <article class="project-card" data-category="backoffice">
+          <div>
+            <div class="project-tag">Back-Office Vente</div>
+            <h3>[À compléter : Mission Administrateur de Vente]</h3>
+            <p>[À compléter : Décrivez vos réalisations en gestion de commandes, suivi client, facturation ou reporting.]</p>
+          </div>
+          <div class="tags">
+            <span>Admin Vente</span><span>Suivi Commandes</span><span>Reporting</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+      <h2 class="section-title">Contact</h2>
+      <p class="section-sub">Discutons de vos projets web, techniques ou administratifs.</p>
+
+      <div class="contact-box">
+        <form id="contactForm">
+          <div class="form-group">
+            <label for="name">Nom complet</label>
+            <input type="text" id="name" placeholder="Votre nom" required />
+          </div>
+          <div class="form-group">
+            <label for="email">Adresse e-mail</label>
+            <input type="email" id="email" placeholder="vous@exemple.com" required />
+          </div>
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" rows="4" placeholder="Votre message..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">Envoyer le message</button>
+          <p id="formStatus"></p>
+        </form>
+      </div>
+    </section>
   </main>
 
+  <footer>
+    <div class="container">
+      © <span id="year"></span> Tahiry Herimalala — Portfolio hébergé sur GitHub Pages.
+    </div>
+  </footer>
+
   <script>
-    function direBonjour() {
-      document.getElementById("message").textContent = "kaiza kaiza, miasà tsaara.";
-    }
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    const themeBtn = document.getElementById("themeToggle");
+    themeBtn.addEventListener("click", () => {
+      document.body.classList.toggle("light");
+      themeBtn.textContent = document.body.classList.contains("light")
+        ? "Mode Sombre"
+        : "Mode Clair";
+    });
+
+    const filterButtons = document.querySelectorAll(".filter-btn");
+    const projectCards = document.querySelectorAll(".project-card");
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        filterButtons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+
+        const filter = btn.dataset.filter;
+        projectCards.forEach((card) => {
+          const match = filter === "all" || card.dataset.category === filter;
+          card.style.display = match ? "flex" : "none";
+        });
+      });
+    });
+
+    const contactForm = document.getElementById("contactForm");
+    const formStatus = document.getElementById("formStatus");
+
+    contactForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("name").value.trim();
+      formStatus.textContent = `Merci ${name} ! Votre message a bien été enregistré.`;
+      contactForm.reset();
+    });
   </script>
 </body>
 </html>
